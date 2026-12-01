@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #fafafa;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+@layer components {
+  .mono-panel {
+    @apply rounded-xl border border-line bg-panel;
+  }
+
+  .mono-input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none transition-colors focus:border-zinc-400;
+  }
+
+  .mono-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-200 active:bg-zinc-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .mono-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-zinc-100 transition-colors hover:border-lineStrong hover:bg-surfaceHover active:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .mono-btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-surface hover:text-white disabled:opacity-40;
+  }
+
+  .mono-badge {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-medium text-zinc-200 whitespace-nowrap;
+  }
+
+  .mono-badge-solid {
+    @apply inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-black whitespace-nowrap;
+  }
+}
