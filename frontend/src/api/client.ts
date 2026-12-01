@@ -8,6 +8,9 @@ import type {
   PaginatedCompanies,
   SearchSession,
 } from '../types';
+import { staticApi } from './staticEngine';
+
+export const IS_STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
 
 export class ApiError extends Error {
   status: number;
@@ -51,7 +54,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
-export const api = {
+const localApi = {
   // Categories
   listCategories: () => request<Category[]>('/api/categories'),
   createCategory: (payload: {
@@ -147,7 +150,7 @@ export const api = {
   refreshBoundary: () =>
     request<BoundaryStatus>('/api/settings/refresh-boundary', { method: 'POST' }),
 
-  // Export URL
+  // Export URL & download helper
   getExportUrl: (params: {
     format: 'csv' | 'xlsx' | 'json';
     scope?: 'all' | 'no_website' | 'high_priority' | 'category' | 'selected';
@@ -166,7 +169,29 @@ export const api = {
     }
     return `/api/export?${qs.toString()}`;
   },
+
+  downloadExport: async (params: {
+    format: 'csv' | 'xlsx' | 'json';
+    scope?: 'all' | 'no_website' | 'high_priority' | 'category' | 'selected';
+    category_id?: number;
+    ids?: number[];
+  }) => {
+    const url = localApi.getExportUrl(params);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  },
 };
+
+export const api = IS_STATIC_MODE
+  ? {
+      ...staticApi,
+      getExportUrl: localApi.getExportUrl,
+    }
+  : localApi;
 
 export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return '—';

@@ -17,6 +17,7 @@ logs/
 # Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/public/snapshot.json
 *.tsbuildinfo
 
 # IDE & OS

@@ -20,19 +20,13 @@ export const ExportModal: React.FC<Props> = ({ open, onClose, categories, select
 
   if (!open) return null;
 
-  const handleDownload = () => {
-    const url = api.getExportUrl({
+  const handleDownload = async () => {
+    await api.downloadExport({
       format,
       scope: scope === 'selected' ? 'selected' : scope,
       category_id: scope === 'category' ? categoryId || categories[0]?.id : undefined,
       ids: scope === 'selected' ? selectedIds : undefined,
     });
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = '';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
     onClose();
   };
 
